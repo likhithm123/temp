@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spot the Scam: Fake Internship Portals</title>
+<style>
+  :root {
+    --bg: #0f1221;
+    --card: #1a1f35;
+    --card-2: #222844;
+    --ink: #eef1fb;
+    --muted: #a3abc9;
+    --accent: #5b8cff;
+    --danger: #ff5a6a;
+    --danger-bg: #2a1620;
+    --ok: #35d49a;
+    --ok-bg: #112a24;
+    --warn: #ffc24b;
+    --line: #2d3454;
+    --radius: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .sim-banner {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: repeating-linear-gradient(45deg, #3a2a0a, #3a2a0a 14px, #2e2208 14px, #2e2208 28px);
+    color: var(--warn);
+    border-bottom: 1px solid #5a4410;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: .3px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero { padding: 40px 0 10px; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); margin: 10px 0 6px; line-height: 1.1; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 70ch; }
+  .grid { display: grid; gap: 18px; }
+  @media (min-width: 760px) { .cols-2 { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
+  section { margin-top: 42px; }
+  section > h2 { font-size: 24px; margin: 0 0 6px; }
+  section > p.sub { color: var(--muted); margin: 0 0 18px; }
+
+  /* Annotated mock */
+  .mock {
+    background: #ffffff;
+    color: #1b1f2a;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d7dcea;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+  .mock .fakebar {
+    display: flex; align-items: center; gap: 8px;
+    background: #eceff6; padding: 9px 12px; border-bottom: 1px solid #d7dcea;
+    font-size: 13px; color: #55617d;
+  }
+  .mock .dot { width: 11px; height: 11px; border-radius: 50%; background: #c3cad8; }
+  .mock .url {
+    margin-left: 8px; background: #fff; border: 1px solid #d7dcea; border-radius: 6px;
+    padding: 4px 10px; flex: 1; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #9aa3b8;
+  }
+  .mock .url b { color: var(--danger); }
+  .mock .body { padding: 26px 28px 30px; }
+  .mock .brandrow { display:flex; align-items:center; gap:10px; margin-bottom: 18px; }
+  .mock .logo { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg,#2a66ff,#6a9bff); }
+  .mock h4 { margin: 0; font-size: 20px; }
+  .mock .pitch { color:#4a5268; font-size: 14px; margin: 2px 0 20px; }
+  .mock label { display:block; font-size: 13px; color:#39415a; margin: 12px 0 6px; font-weight:600; }
+  .mock input, .mock select {
+    width:100%; padding:11px 12px; border:1px solid #cfd6e6; border-radius:8px; font-size:14px; background:#fbfcff;
+  }
+  .mock .cta {
+    margin-top: 18px; width:100%; padding: 12px; border:0; border-radius:9px;
+    background:#2a66ff; color:#fff; font-size:15px; font-weight:700; cursor: not-allowed;
+  }
+  .mock .perm {
+    margin: 18px 0 2px; padding: 11px 13px; border-radius: 9px; background:#fff4f4;
+    border:1px solid #ffd4d7; color:#9c2530; font-size:13px; display:flex; gap:9px; align-items:flex-start;
+  }
+
+  .flag {
+    position: relative;
+    border-left: 4px solid var(--danger);
+    background: var(--danger-bg);
+    border-radius: 8px;
+    padding: 12px 14px 12px 16px;
+    margin: 10px 0;
+  }
+  .flag b { color: var(--danger); }
+  .flag .n {
+    display:inline-flex; align-items:center; justify-content:center;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--danger); color:#fff;
+    font-size: 12px; font-weight: 800; margin-right: 8px;
+  }
+
+  ul.redflags { list-style: none; padding: 0; margin: 0; }
+  ul.redflags li { padding: 12px 0; border-bottom: 1px dashed var(--line); display:flex; gap:12px; }
+  ul.redflags li:last-child { border-bottom: 0; }
+  .chip {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px; background: var(--danger-bg);
+    color: var(--danger); display:flex; align-items:center; justify-content:center; font-size: 16px; font-weight:800;
+  }
+  .chip.ok { background: var(--ok-bg); color: var(--ok); }
+
+  .do-dont { display:grid; gap:16px; }
+  @media (min-width:760px){ .do-dont { grid-template-columns:1fr 1fr; } }
+  .panel.good { border-color:#1f4d3f; background: linear-gradient(180deg, var(--ok-bg), var(--card)); }
+  .panel.bad { border-color:#5a2230; background: linear-gradient(180deg, var(--danger-bg), var(--card)); }
+  .panel { border:1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .panel h3 { margin-top: 0; }
+  .panel li { margin: 8px 0; }
+
+  details.q {
+    background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 4px 16px; margin: 10px 0;
+  }
+  details.q summary { cursor: pointer; padding: 12px 0; font-weight: 600; list-style: none; }
+  details.q summary::-webkit-details-marker { display:none; }
+  details.q summary::before { content: "＋"; color: var(--accent); margin-right: 10px; font-weight: 800; }
+  details.q[open] summary::before { content: "－"; }
+  details.q p { color: var(--muted); margin: 0 0 14px; }
+
+  .callout {
+    border:1px solid var(--line); background: var(--card-2); border-radius: var(--radius);
+    padding: 20px 22px; margin-top: 10px;
+  }
+  .callout h3 { margin-top: 0; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top:1px solid var(--line); padding-top: 22px; }
+  a { color: var(--accent); }
+  .pill { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:var(--card-2); color:var(--muted); border:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<div class="sim-banner">⚠ EDUCATIONAL SIMULATION — This is a security-awareness demo. The example below is FAKE and collects nothing.</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">Security Awareness</div>
+    <h1>How to spot a fake internship portal</h1>
+    <p class="lede">Scammers build convincing "internship application" pages to steal personal data, log-in details, money, or silently grab your camera and location. Here's a safe, annotated example and the red flags that give these pages away.</p>
+    <span class="pill">No real data is collected on this page</span>
+  </header>
+
+  <section>
+    <h2>A fake portal, annotated</h2>
+    <p class="sub">This mock-up imitates what a lure looks like. Hover the warnings. The form is inert — nothing you type is read, sent, or stored.</p>
+
+    <div class="grid cols-2">
+      <div class="mock" aria-hidden="true">
+        <div class="fakebar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">https://careers-<b>g00gle-internship</b>.verify-apply.top/login</span>
+        </div>
+        <div class="body">
+          <div class="brandrow">
+            <div class="logo"></div>
+            <div>
+              <h4>Global Internship Program 2026</h4>
+              <div class="pitch">Paid remote internship · Apply before the portal closes in <b>09:58</b></div>
+            </div>
+          </div>
+
+          <label>Full name</label>
+          <input placeholder="Your name" disabled />
+          <label>University email + password</label>
+          <input placeholder="you@university.edu" disabled />
+          <input type="password" placeholder="Password" disabled />
+          <label>Upload ID / pay ₹499 registration fee</label>
+          <select disabled><option>Choose payment method…</option></select>
+
+          <div class="perm">📷 "Enable your camera & location to verify you're a real applicant."</div>
+
+          <button class="cta" disabled>Submit application</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="flag"><span class="n">1</span><b>Look-alike URL.</b> The real brand name is misspelled (<code>g00gle</code>) and the actual domain is <code>verify-apply.top</code>, not the company's site.</div>
+        <div class="flag"><span class="n">2</span><b>Urgency timer.</b> A countdown or "portal closing" pressure is designed to stop you from thinking.</div>
+        <div class="flag"><span class="n">3</span><b>Asks for your password.</b> A legitimate internship never needs your university or email <i>password</i>.</div>
+        <div class="flag"><span class="n">4</span><b>Upfront "fee".</b> Real internships pay you. They never charge a registration or "verification" fee.</div>
+        <div class="flag"><span class="n">5</span><b>Camera / location demand.</b> No application needs live camera or GPS access to "verify" you — that's covert surveillance.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The 7 biggest red flags</h2>
+    <p class="sub">If you see even one of these, stop and verify through official channels.</p>
+    <div class="card">
+      <ul class="redflags">
+        <li><span class="chip">🔗</span><div><b>Mismatched or odd domain.</b> Hover every link. Official offers come from the company's real domain, not <code>.top</code>, <code>.xyz</code>, random subdomains, or shortened links.</div></li>
+        <li><span class="chip">🔑</span><div><b>Requests passwords or OTPs.</b> No recruiter needs your email/bank password or a one-time code. Ever.</div></li>
+        <li><span class="chip">💸</span><div><b>Payment to get hired.</b> Registration fees, "refundable deposits", training kits — all classic scams.</div></li>
+        <li><span class="chip">📷</span><div><b>Camera / microphone / location prompts.</b> A form has no reason to turn on your camera. Deny and leave.</div></li>
+        <li><span class="chip">⏰</span><div><b>Artificial urgency.</b> Countdown timers and "only 2 spots left" exist to rush you past your judgment.</div></li>
+        <li><span class="chip">📧</span><div><b>Generic or free-mail sender.</b> "HR" writing from a gmail/outlook address instead of a company domain.</div></li>
+        <li><span class="chip">📝</span><div><b>Sloppy details.</b> Typos, inconsistent branding, a role with no interview, or an offer you never applied for.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Do this instead</h2>
+    <div class="do-dont">
+      <div class="panel good">
+        <h3>✅ Safe moves</h3>
+        <ul>
+          <li>Go to the company's <b>official website</b> directly and find careers there.</li>
+          <li>Verify the recruiter on <b>LinkedIn</b> and through the company's real HR contact.</li>
+          <li><b>Deny</b> camera/location prompts and close the tab.</li>
+          <li>Use a <b>password manager</b> — it won't autofill on a fake domain, which is a built-in warning.</li>
+          <li>When unsure, <b>ask</b> a parent, mentor, or your college placement cell.</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3>⛔ Never do</h3>
+        <ul>
+          <li>Enter your email/bank <b>password</b> on an application form.</li>
+          <li><b>Pay</b> any fee to be considered or "confirmed".</li>
+          <li><b>Grant camera, mic, or location</b> to a page you were linked to.</li>
+          <li>Upload ID documents before verifying the employer.</li>
+          <li>Click links from <b>unsolicited</b> "you've been selected" messages.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quick quiz</h2>
+    <p class="sub">Tap each to check your instinct.</p>
+    <details class="q"><summary>A "Google internship" email links to <code>careers-google.verify-apply.top</code>. Safe?</summary>
+      <p><b>No.</b> The real domain is <code>verify-apply.top</code> — "google" is just dressing on a subdomain. Go to google.com directly.</p></details>
+    <details class="q"><summary>The portal asks for a ₹499 refundable registration fee. Safe?</summary>
+      <p><b>No.</b> Legitimate internships never charge you to apply or get hired. "Refundable" is bait.</p></details>
+    <details class="q"><summary>It asks to enable your camera "to verify you're human." Safe?</summary>
+      <p><b>No.</b> Applications don't need live camera access. This is a covert capture attempt — deny and leave.</p></details>
+    <details class="q"><summary>A recruiter emails from <code>hr.recruit2026@gmail.com</code>. Safe?</summary>
+      <p><b>Suspicious.</b> Real HR uses a company domain. Verify independently before replying.</p></details>
+  </section>
+
+  <section>
+    <div class="callout">
+      <h3>Report it</h3>
+      <p>If you've hit a scam like this: stop, don't enter anything, and report it.</p>
+      <ul>
+        <li><b>India:</b> cybercrime.gov.in or call 1930</li>
+        <li><b>US:</b> reportfraud.ftc.gov · <b>UK:</b> actionfraud.police.uk</li>
+        <li>Tell your college placement cell and the impersonated company's real security/abuse contact.</li>
+        <li>If you entered a password anywhere, change it immediately and enable 2-factor authentication.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>About this page.</b> This is a free security-awareness resource that demonstrates what internship-phishing lures look like so people can recognize and avoid them. It is a static page: it contains no tracking, requests no permissions, and collects, stores, or transmits no data. Share it with students, job seekers, and placement cells.</p>
+  </footer>
+
+</div>
+</body>
+</html>
